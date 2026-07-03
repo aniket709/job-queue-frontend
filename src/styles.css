@@ -1,0 +1,78 @@
+:root {
+  /* Surfaces */
+  --void: #0d1117;
+  --surface: #131a22;
+  --surface-raised: #1a232d;
+  --surface-hover: #202b37;
+
+  /* Borders */
+  --hairline: #263140;
+  --hairline-strong: #34414f;
+
+  /* Text */
+  --ink: #e8edf3;
+  --ink-dim: #8b96a5;
+  --ink-faint: #576270;
+
+  /* Status colors — functional, one per job state */
+  --pending: #d9a441;
+  --pending-bg: rgba(217, 164, 65, 0.12);
+  --active: #3fb8c0;
+  --active-bg: rgba(63, 184, 192, 0.12);
+  --completed: #6fbf5e;
+  --completed-bg: rgba(111, 191, 94, 0.12);
+  --dead: #d8674f;
+  --dead-bg: rgba(216, 103, 79, 0.14);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --radius: 8px;
+  --radius-lg: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--active-bg);
+  color: var(--ink);
+}
+
+/* subtle scrollbar to match the dark surface */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 8px;
+}
+
+.job-row:hover {
+  background: var(--surface-hover);
+}
+
